@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConvoCraft AI Chat Mobile UI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{display:flex;justify-content:center;align-items:center;background:#22153a;min-height:100vh}
+
+/* 固定手机画布 宽375 高812 */
+.mobile-shell{
+  width:375px;
+  height:812px;
+  background:#190F33;
+  border-radius:40px;
+  overflow:hidden;
+  position:relative;
+  padding:0 20px;
+}
+
+/* 顶部导航栏  Y:44 ~ Y:124 总高80px */
+.top-nav{
+  width:100%;
+  height:80px;
+  margin-top:44px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(70,30,130,0.35);
+  border-radius:24px;
+  padding:0 10px;
+}
+.nav-icon-btn{
+  width:44px;height:44px;border-radius:24px;
+  background:linear-gradient(135deg,#40E0D0,#9D4EDD);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;
+}
+.nav-text{text-align:center;color:#F0E6FF}
+.nav-text h2{font-size:18px;font-weight:600;margin-bottom:6px}
+.nav-text p{font-size:13px;color:#D8C8F0}
+
+/* Today标签 Y:124 开始 居中96*32 */
+.today-label{
+  width:96px;height:32px;
+  margin:24px auto 20px;
+  background:rgba(130,70,200,0.45);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:14px;font-weight:500;
+}
+
+/* 用户消息气泡 */
+.bubble-user{
+  width:100%;max-width:335px;
+  background:rgba(110,50,180,0.42);
+  border-radius:24px;
+  padding:18px 22px;
+  position:relative;margin-bottom:16px;
+}
+/* AI消息气泡 */
+.bubble-ai{
+  width:100%;max-width:335px;
+  background:rgba(45,20,85,0.55);
+  border-radius:24px;
+  padding:20px 22px;
+  position:relative;margin-bottom:16px;
+}
+.bubble-text{color:#D8C8F0;font-size:15px;line-height:24px}
+
+/* 气泡左下角绿色刷新小圆 36*36 r18 */
+.refresh-small{
+  width:36px;height:36px;border-radius:18px;
+  background:#28b980;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  position:absolute;left:-18px;bottom:-18px;
+}
+/* 用户气泡右下角头像 */
+.user-avatar{
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(160,120,220,0.6);
+  position:absolute;right:-16px;bottom:-16px;
+}
+
+/* 底部横向按钮组 */
+.action-row{
+  display:flex;gap:24px;justify-content:center;margin:12px 0 24px;
+}
+.action-btn{
+  width:36px;height:36px;border-radius:12px;
+  background:rgba(90,40,160,0.3);color:#D8C8F0;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* 双图卡片容器 */
+.img-box{
+  width:100%;
+  background:rgba(45,20,85,0.55);
+  border-radius:24px;
+  padding:20px;
+  position:relative;margin-bottom:16px;
+}
+.img-row{display:flex;gap:10px}
+.grad-item{width:150px;height:98px;border-radius:18px}
+.grad-left{background:linear-gradient(135deg,#6334d8,#b056d9,#38c0e0)}
+.grad-right{background:linear-gradient(135deg,#371b91,#7937d8,#b876e8)}
+
+/* 底部输入框 Y730 ~ 802 高72 距离底部10px */
+.input-footer{
+  position:absolute;bottom:10px;left:20px;
+  width:calc(100% - 40px);height:72px;
+  background:rgba(60,25,110,0.48);
+  border-radius:24px;
+  display:flex;align-items:center;padding:0 22px;
+  box-shadow:0 0 12px rgba(157,78,221,0.35);
+}
+.input-pre{color:#C9B8E8;font-size:20px}
+.input-tip{flex:1;margin-left:16px;color:#C9B8E8;font-size:15px}
+.send-circle{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,#40E0D0,#9D4EDD);
+  display:flex;align-items:center;justify-content:center;color:#fff;
+}
+</style>
+</head>
+<body>
+<div class="mobile-shell">
+  <!-- 顶部导航 -->
+  <div class="top-nav">
+    <div class="nav-icon-btn">&lt;</div>
+    <div class="nav-text">
+      <h2>ConvoCraft: UX audit</h2>
+      <p>Free Plan</p>
+    </div>
+    <div class="nav-icon-btn">☰</div>
+  </div>
+
+  <!-- Today 标签 -->
+  <div class="today-label">Today</div>
+
+  <!-- 用户发送消息 -->
+  <div class="bubble-user">
+    <p class="bubble-text">
+Hi! I'm working on a new web design project and want to add some creative elements to make the site more engaging. Can you give me some tips?
+    </p>
+    <div class="user-avatar"></div>
+  </div>
+
+  <!-- AI文字回复气泡 -->
+  <div class="bubble-ai">
+    <p class="bubble-text">
+Hi there! Using images strategically can really elevate your design. To create a more immersive experience, use illustrated or lightly textured backgrounds that subtly enhance certain sections. For instance, a soft gradient or abstract shapes.
+    </p>
+    <div class="refresh-small">↻</div>
+  </div>
+  <!-- AI文字下方4个操作按钮 -->
+  <div class="action-row">
+    <div class="action-btn">👍</div>
+    <div class="action-btn">👎</div>
+    <div class="action-btn">↻</div>
+    <div class="action-btn">⎘</div>
+  </div>
+
+  <!-- AI附带双渐变图片卡片 -->
+  <div class="img-box">
+    <div class="img-row">
+      <div class="grad-item grad-left"></div>
+      <div class="grad-item grad-right"></div>
+    </div>
+    <div class="refresh-small">↻</div>
+  </div>
+  <!-- 图片下方5个按钮 -->
+  <div class="action-row">
+    <div class="action-btn">👍</div>
+    <div class="action-btn">👎</div>
+    <div class="action-btn">↻</div>
+    <div class="action-btn">↓</div>
+    <div class="action-btn">⎘</div>
+  </div>
+
+  <!-- 底部输入框 -->
+  <div class="input-footer">
+    <span class="input-pre">📎</span>
+    <span class="input-tip">Type your question</span>
+    <div class="send-circle">⟳</div>
+  </div>
+</div>
+</body>
+</html>
